@@ -3,24 +3,35 @@ import { ShoppingCart } from "lucide-react";
 
 export default function Hombres() {
   const productosHombres = [
-    { nombre: "Classic Executive", precio: "S/ 249", img: "/img/hombres1.jpg" },
-    { nombre: "Urban Navigator", precio: "S/ 275", img: "/img/hombres2.jpg" },
     {
-      nombre: "Modern Frame Black",
-      precio: "S/ 230",
-      img: "/img/hombres3.jpg",
+      nombre: "Modelo Sport Flex",
+      precio: "S/ 195",
+      img: "/img.hombres/h1.jpeg",
     },
-    { nombre: "Titanium Tech", precio: "S/ 310", img: "/img/hombres4.jpg" },
     {
-      nombre: "Vintage Professional",
-      precio: "S/ 255",
-      img: "/img/hombres5.jpg",
+      nombre: "Modelo Color Pop",
+      precio: "S/ 175",
+      img: "/img.hombres/h2.jpeg",
     },
-    { nombre: "Casual Daily", precio: "S/ 215", img: "/img/hombres6.jpg" },
+    {
+      nombre: "Modelo Ultra Light",
+      precio: "S/ 210",
+      img: "/img.hombres/h3.jpeg",
+    },
+    {
+      nombre: "Modelo Adventure",
+      precio: "S/ 225",
+      img: "/img.hombres/h4.jpeg",
+    },
+    {
+      nombre: "Modelo City Style",
+      precio: "S/ 199",
+      img: "/img.hombres/h5.jpeg",
+    },
   ];
 
   const comprarPorWsp = (prod) => {
-    const mensaje = `Hola Landvision 👓! Me interesa el modelo *${prod.nombre}* de S/ ${prod.precio}. ¿Podrían darme más detalles?`;
+    const mensaje = `Hola Landvision 👓! Me interesa el modelo *${prod.nombre}* de ${prod.precio}. ¿Podrían darme más detalles?`;
     window.open(
       `https://wa.me/51978510800?text=${encodeURIComponent(mensaje)}`,
       "_blank",
@@ -30,7 +41,6 @@ export default function Hombres() {
   return (
     <div className="bg-[#FCFAF7] min-h-screen py-6 md:py-10">
       <div className="max-w-6xl mx-auto px-4 md:px-6">
-        {/* Cabecera Responsiva */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center mb-10 md:mb-20 bg-white p-6 md:p-12 rounded-[30px] md:rounded-[40px] shadow-sm border border-slate-100">
           <div className="space-y-4 md:space-y-6 text-center md:text-left">
             <span className="text-[#0F172A] font-bold tracking-widest text-[10px] md:text-sm uppercase">
@@ -47,57 +57,42 @@ export default function Hombres() {
           </div>
           <div className="relative">
             <img
-              src="img/adulto.png"
+              src="/img/adulto.png"
               alt="Hombre con estilo"
               className="rounded-[30px] shadow-lg h-[250px] md:h-[400px] w-full object-cover"
             />
           </div>
         </section>
 
-        {/* Título Catálogo */}
         <div className="mb-8">
           <h2 className="text-2xl md:text-3xl font-black text-[#0F172A]">
             Catálogo Hombres
           </h2>
-          <p className="text-[#475569] text-xs md:text-sm">
-            Mostrando {productosHombres.length} modelos seleccionados
-          </p>
         </div>
 
-        {/* Grid Responsive */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {productosHombres.map((prod, i) => (
             <div
               key={i}
               className="bg-white p-4 rounded-[24px] shadow-sm border border-slate-100 hover:shadow-md transition-all"
             >
               <img
-                src={
-                  prod.img ||
-                  "https://via.placeholder.com/400x300?text=Sin+Imagen"
-                }
+                src={prod.img}
                 alt={prod.nombre}
-                onError={(e) => {
-                  e.target.src =
-                    "https://via.placeholder.com/400x300?text=Sin+Imagen";
-                }}
-                className="w-full h-48 md:h-64 object-cover rounded-[18px] mb-4"
+                className="w-full h-64 object-cover rounded-[18px] mb-4"
               />
-              <div className="px-1">
-                <h3 className="font-black text-sm md:text-lg text-[#0F172A]">
-                  {prod.nombre}
-                </h3>
-                <p className="text-[#0F172A] font-bold text-sm md:text-lg mb-4">
-                  {prod.precio}
-                </p>
-                <button
-                  onClick={() => comprarPorWsp(prod)}
-                  className="w-full bg-[#0F172A] hover:bg-[#1E293B] text-white py-2.5 rounded-full font-bold text-xs md:text-sm transition-all flex items-center justify-center gap-2"
-                >
-                  <ShoppingCart className="w-3 h-3 md:w-4 md:h-4" /> Consultar
-                  disponibilidad
-                </button>
-              </div>
+              <h3 className="font-black text-lg text-[#0F172A]">
+                {prod.nombre}
+              </h3>
+              <p className="text-[#0F172A] font-bold text-lg mb-4">
+                {prod.precio}
+              </p>
+              <button
+                onClick={() => comprarPorWsp(prod)}
+                className="w-full bg-[#0F172A] hover:bg-[#1E293B] text-white py-3 rounded-full font-bold text-sm transition-all flex items-center justify-center gap-2"
+              >
+                <ShoppingCart className="w-4 h-4" /> Consultar disponibilidad
+              </button>
             </div>
           ))}
         </div>

@@ -2,17 +2,38 @@ import React from "react";
 import { ShoppingCart } from "lucide-react";
 
 export default function Mujeres() {
+  // 📸 AQUÍ PON EL NOMBRE DE TUS 6 IMÁGENES EN /public/img/
   const productosMujeres = [
-    { nombre: "Elegance Gold", precio: "S/ 285", img: "/img/mujer1.jpg" },
-    { nombre: "Cat-Eye Velvet", precio: "S/ 260", img: "/img/mujer2.jpg" },
-    { nombre: "Minimalist Chic", precio: "S/ 245", img: "/img/mujer3.jpg" },
-    { nombre: "Crystal Shine", precio: "S/ 290", img: "/img/mujer4.jpg" },
-    { nombre: "Urban Diva", precio: "S/ 235", img: "/img/mujer5.jpg" },
-    { nombre: "Sunset Gradient", precio: "S/ 270", img: "/img/mujer6.jpg" },
+    {
+      nombre: "Elegance Gold",
+      precio: "S/ 285",
+      img: "/img.mujeres/m1.jpeg",
+    },
+    {
+      nombre: "Cat-Eye Velvet",
+      precio: "S/ 260",
+      img: "/img.mujeres/m2.jpeg",
+    },
+    {
+      nombre: "Minimalist Chic",
+      precio: "S/ 245",
+      img: "/img.mujeres/m3.jpeg",
+    },
+    {
+      nombre: "Crystal Shine",
+      precio: "S/ 290",
+      img: "/img.mujeres/m4.jpeg",
+    },
+    { nombre: "Urban Diva", precio: "S/ 235", img: "/img.mujeres/m5.jpeg" },
+    {
+      nombre: "Sunset Gradient",
+      precio: "S/ 270",
+      img: "/img.mujeres/m6.jpeg",
+    },
   ];
 
   const comprarPorWsp = (prod) => {
-    const mensaje = `Hola Landvision 👓! Me encantó el modelo *${prod.nombre}* de S/ ${prod.precio}. ¿Podrían brindarme más información o fotos?`;
+    const mensaje = `Hola Landvision 👓! Me encantó el modelo *${prod.nombre}* de ${prod.precio}. ¿Podrían brindarme más información o fotos?`;
     window.open(
       `https://wa.me/51978510800?text=${encodeURIComponent(mensaje)}`,
       "_blank",
@@ -57,37 +78,33 @@ export default function Mujeres() {
         </div>
 
         {/* Grid Responsive */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {productosMujeres.map((prod, i) => (
             <div
               key={i}
               className="bg-white p-4 rounded-[24px] shadow-sm border border-pink-50 hover:shadow-lg transition-all"
             >
               <img
-                src={
-                  prod.img ||
-                  "https://via.placeholder.com/400x300?text=Sin+Imagen"
-                }
+                src={prod.img}
                 alt={prod.nombre}
                 onError={(e) => {
                   e.target.src =
-                    "https://via.placeholder.com/400x300?text=Sin+Imagen";
+                    "https://via.placeholder.com/400x300?text=Imagen+Pendiente";
                 }}
-                className="w-full h-48 md:h-64 object-cover rounded-[18px] mb-4"
+                className="w-full h-64 object-cover rounded-[18px] mb-4"
               />
-              <div className="px-1">
-                <h3 className="font-black text-sm md:text-lg text-[#0F172A]">
+              <div className="px-2">
+                <h3 className="font-black text-lg text-[#0F172A]">
                   {prod.nombre}
                 </h3>
-                <p className="text-[#E53E3E] font-bold text-sm md:text-lg mb-4">
+                <p className="text-[#E53E3E] font-bold text-lg mb-4">
                   {prod.precio}
                 </p>
                 <button
                   onClick={() => comprarPorWsp(prod)}
-                  className="w-full bg-[#E53E3E] hover:bg-[#C53030] text-white py-2.5 rounded-full font-bold text-xs md:text-sm transition-all flex items-center justify-center gap-2"
+                  className="w-full bg-[#E53E3E] hover:bg-[#C53030] text-white py-3 rounded-full font-bold text-sm transition-all flex items-center justify-center gap-2"
                 >
-                  <ShoppingCart className="w-3 h-3 md:w-4 md:h-4" /> Consultar
-                  disponibilidad
+                  <ShoppingCart className="w-4 h-4" /> Consultar disponibilidad
                 </button>
               </div>
             </div>

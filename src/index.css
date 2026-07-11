@@ -1,5 +1,8 @@
 ﻿@import "tailwindcss";
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  background-color: #FCFAF7;
+  background-color: #fcfaf7;
 }
